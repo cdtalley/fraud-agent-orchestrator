@@ -2,7 +2,7 @@
 
 Multi-agent **fraud triage** reference implementation: explicit pipeline stages (intake → features → risk → policy → report), **deterministic scoring** with optional **Ollama** narrative, **OPA** policy-as-code, **Temporal** workflows with supervisor **HITL**, **hash-chained audit** plus **HMAC-signed evidence**, **FastAPI** with RBAC scaffolding, and a **React** operator console.
 
-**Documentation:** full Docker and curl runbook in [docs/DEMO.md](docs/DEMO.md). Agentic AI vocabulary and a code map in [docs/AGENTIC_AI_INTERVIEW_GUIDE.md](docs/AGENTIC_AI_INTERVIEW_GUIDE.md).
+**Documentation:** full Docker and curl runbook in [docs/DEMO.md](docs/DEMO.md).
 
 ---
 
@@ -81,7 +81,6 @@ flowchart LR
 fraud-agent-orchestrator/
   data/sample_transactions.json    # Demo alerts (CLI / manual API tests)
   docs/DEMO.md                     # Docker, env, curl examples
-  docs/AGENTIC_AI_INTERVIEW_GUIDE.md
   docker-compose.yml               # Postgres, Redis, OPA (Temporal: CLI or external)
   opa/policies/fraud.rego
   src/fraud_agent_orchestrator/
