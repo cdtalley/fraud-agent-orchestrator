@@ -2,7 +2,7 @@
 
 Multi-agent **fraud triage** reference implementation: explicit pipeline stages (intake → features → risk → policy → report), **deterministic scoring** with optional **Ollama** narrative, **OPA** policy-as-code, **Temporal** workflows with supervisor **HITL**, **hash-chained audit** plus **HMAC-signed evidence**, **FastAPI** with RBAC scaffolding, and a **React** operator console.
 
-**Documentation:** full Docker and curl runbook in [docs/DEMO.md](docs/DEMO.md). Interview-oriented vocabulary and code map in [docs/AGENTIC_AI_INTERVIEW_GUIDE.md](docs/AGENTIC_AI_INTERVIEW_GUIDE.md).
+**Documentation:** full Docker and curl runbook in [docs/DEMO.md](docs/DEMO.md). Agentic AI vocabulary and a code map in [docs/AGENTIC_AI_INTERVIEW_GUIDE.md](docs/AGENTIC_AI_INTERVIEW_GUIDE.md).
 
 ---
 
