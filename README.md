@@ -267,3 +267,5 @@ Reasonable next increments: OpenTelemetry across API → Temporal → activities
 ## License
 
 Portfolio and educational use. Forks are welcome; note substantive extensions in your own README if you ship a derivative.
+
+Shared for portfolio and educational use. No license is granted for other use.
