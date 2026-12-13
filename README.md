@@ -25,13 +25,13 @@ Multi-agent **fraud triage** reference implementation: explicit pipeline stages 
 
 ## Capabilities
 
-- **Multi-agent pipeline** — Each step is a small module with typed inputs/outputs; [`FraudOrchestrator`](src/fraud_agent_orchestrator/workflows/orchestrator.py) sequences agents and records audit events.
-- **Policy above models** — Python rules plus [OPA/Rego](opa/policies/fraud.rego); merge semantics in [`execute_triage`](src/fraud_agent_orchestrator/services/triage_service.py).
-- **Durable execution** — [Temporal](src/fraud_agent_orchestrator/temporal_layer/workflow.py) for retries, visibility, and supervisor signals; API **falls back** to in-process triage when Temporal is unavailable.
-- **Persistence** — Async SQLAlchemy: cases, append-only audit ledger, drift checkpoints ([`db/models.py`](src/fraud_agent_orchestrator/db/models.py)).
-- **Audit and evidence** — Per-run hash chain ([`security.py`](src/fraud_agent_orchestrator/security.py)); HMAC envelope over result + lineage ([`governance/evidence.py`](src/fraud_agent_orchestrator/governance/evidence.py)).
-- **API hardening** — Rate limits (SlowAPI), CORS, `x-request-id`, JWT/RBAC when auth is enabled ([`settings/env.py`](src/fraud_agent_orchestrator/settings/env.py)).
-- **Operator UI** — Vite + React console in `web/` (dev proxy to the API).
+- **Multi-agent pipeline**, Each step is a small module with typed inputs/outputs; [`FraudOrchestrator`](src/fraud_agent_orchestrator/workflows/orchestrator.py) sequences agents and records audit events.
+- **Policy above models**, Python rules plus [OPA/Rego](opa/policies/fraud.rego); merge semantics in [`execute_triage`](src/fraud_agent_orchestrator/services/triage_service.py).
+- **Durable execution**, [Temporal](src/fraud_agent_orchestrator/temporal_layer/workflow.py) for retries, visibility, and supervisor signals; API **falls back** to in-process triage when Temporal is unavailable.
+- **Persistence**, Async SQLAlchemy: cases, append-only audit ledger, drift checkpoints ([`db/models.py`](src/fraud_agent_orchestrator/db/models.py)).
+- **Audit and evidence**, Per-run hash chain ([`security.py`](src/fraud_agent_orchestrator/security.py)); HMAC envelope over result + lineage ([`governance/evidence.py`](src/fraud_agent_orchestrator/governance/evidence.py)).
+- **API hardening**, Rate limits (SlowAPI), CORS, `x-request-id`, JWT/RBAC when auth is enabled ([`settings/env.py`](src/fraud_agent_orchestrator/settings/env.py)).
+- **Operator UI**, Vite + React console in `web/` (dev proxy to the API).
 
 ---
 
@@ -130,7 +130,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-**CLI — batch triage (no DB)**
+**CLI, batch triage (no DB)**
 
 ```powershell
 python -m fraud_agent_orchestrator.cli run --input data\sample_transactions.json --pretty
@@ -218,13 +218,13 @@ Errors: `400` with `{"detail":"..."}` for invalid payloads.
 | AuthZ | JWT + role checks when `AUTH_DISABLED=false`; dev actor when `true`. |
 | Rate limiting | SlowAPI on hot routes. |
 
-**Production checklist:** real IdP (issuer, audience, JWKS), strong `EVIDENCE_HMAC_SECRET`, managed Postgres, Temporal namespace isolation, TLS, and SIEM export of audit/evidence — treat localhost defaults as **development only**.
+**Production checklist:** real IdP (issuer, audience, JWKS), strong `EVIDENCE_HMAC_SECRET`, managed Postgres, Temporal namespace isolation, TLS, and SIEM export of audit/evidence, treat localhost defaults as **development only**.
 
 ---
 
 ## Configuration
 
-**Scoring and Ollama:** [`src/fraud_agent_orchestrator/config.py`](src/fraud_agent_orchestrator/config.py) — thresholds, `ollama_url`, `ollama_model`, `ollama_timeout_seconds`, `max_audit_payload_chars`.
+**Scoring and Ollama:** [`src/fraud_agent_orchestrator/config.py`](src/fraud_agent_orchestrator/config.py), thresholds, `ollama_url`, `ollama_model`, `ollama_timeout_seconds`, `max_audit_payload_chars`.
 
 **Environment (API / platform):**
 
@@ -240,7 +240,7 @@ Errors: `400` with `{"detail":"..."}` for invalid payloads.
 | `OPA_URL` | `http://127.0.0.1:8181` | OPA HTTP API; empty/disabled skips remote policy. |
 | `AUTH_DISABLED` | `true` | Dev bypass with full RBAC roles for local demos. |
 | `EVIDENCE_HMAC_SECRET` | dev placeholder | **Rotate** for any shared or production environment. |
-| OIDC-related vars | — | See `settings/env.py` when wiring a real IdP. |
+| OIDC-related vars |, | See `settings/env.py` when wiring a real IdP. |
 
 ---
 
